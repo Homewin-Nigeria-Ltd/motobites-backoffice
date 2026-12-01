@@ -2,20 +2,30 @@ import { queryOptions } from "@tanstack/react-query"
 
 import { api } from "@/lib/api/client"
 import type {
+  ApiCustomerGroup,
+  ApiCustomerGroupResponse,
+  ApiCustomerGroupsResponse,
   ApiGiftcard,
   ApiGiftcardsResponse,
   ApiOffer,
   ApiOfferDetailData,
   ApiOfferDetailResponse,
   ApiOffersResponse,
+  ApiSpecialGiftOffer,
+  ApiSpecialGiftOfferResponse,
+  ApiSpecialGiftOffersResponse,
+  CustomerGroup,
   Giftcard,
   Offer,
   OfferDetail,
   OfferListParams,
+  SpecialGiftOffer,
 } from "../types"
+import { mapApiCustomerGroupToCustomerGroup } from "../utils/customer-group"
 import { mapApiGiftcardToGiftcard } from "../utils/giftcard"
 import { mapApiOfferToOffer } from "../utils/offer"
 import { mapApiOfferDetailData } from "../utils/offer-detail"
+import { mapApiSpecialGiftOfferToSpecialGiftOffer } from "../utils/special-gift-offer"
 import { promotionEndpoints } from "./endpoints"
 import { promotionKeys } from "./keys"
 
@@ -78,6 +88,37 @@ async function fetchApiGiftcard(giftcardId: string): Promise<ApiGiftcard> {
   return giftcard
 }
 
+async function fetchCustomerGroups(): Promise<CustomerGroup[]> {
+  const response = await api.get<
+    ApiCustomerGroupsResponse | ApiCustomerGroupsResponse["data"]
+  >(promotionEndpoints.customerGroups)
+
+  const groups = Array.isArray(response)
+    ? response
+    : Array.isArray(response?.data)
+      ? response.data
+      : []
+
+  return groups.map(mapApiCustomerGroupToCustomerGroup)
+}
+
+async function fetchCustomerGroup(groupId: string): Promise<CustomerGroup> {
+  const response = await api.get<
+    ApiCustomerGroupResponse | ApiCustomerGroup | { data: ApiCustomerGroup }
+  >(promotionEndpoints.customerGroup(groupId))
+
+  const group =
+    response && typeof response === "object" && "data" in response
+      ? (response as ApiCustomerGroupResponse | { data: ApiCustomerGroup }).data
+      : (response as ApiCustomerGroup)
+
+  if (!group || typeof group !== "object" || group.id == null) {
+    throw new Error("Customer group not found")
+  }
+
+  return mapApiCustomerGroupToCustomerGroup(group)
+}
+
 export const promotionQueries = {
   offers: (params: OfferListParams = {}) =>
     queryOptions({
@@ -112,4 +153,61 @@ export const promotionQueries = {
       queryFn: () => fetchApiGiftcard(giftcardId),
       enabled: Boolean(giftcardId),
     }),
+
+  customerGroups: () =>
+    queryOptions({
+      queryKey: promotionKeys.customerGroups(),
+      queryFn: () => fetchCustomerGroups(),
+    }),
+
+  customerGroup: (groupId: string) =>
+    queryOptions({
+      queryKey: promotionKeys.customerGroup(groupId),
+      queryFn: () => fetchCustomerGroup(groupId),
+      enabled: Boolean(groupId),
+    }),
+
+  specialGiftOffers: () =>
+    queryOptions({
+      queryKey: promotionKeys.specialGiftOffers(),
+      queryFn: () => fetchSpecialGiftOffers(),
+    }),
+
+  specialGiftOffer: (offerId: string) =>
+    queryOptions({
+      queryKey: promotionKeys.specialGiftOffer(offerId),
+      queryFn: () => fetchSpecialGiftOffer(offerId),
+      enabled: Boolean(offerId),
+    }),
+}
+
+async function fetchSpecialGiftOffers(): Promise<SpecialGiftOffer[]> {
+  const response = await api.get<
+    ApiSpecialGiftOffersResponse | ApiSpecialGiftOffer[] | { data: ApiSpecialGiftOffer[] }
+  >(promotionEndpoints.specialGiftOffers)
+
+  const offers = Array.isArray(response)
+    ? response
+    : Array.isArray((response as ApiSpecialGiftOffersResponse)?.data)
+      ? (response as ApiSpecialGiftOffersResponse).data
+      : []
+
+  return offers.map(mapApiSpecialGiftOfferToSpecialGiftOffer)
+}
+
+async function fetchSpecialGiftOffer(offerId: string): Promise<SpecialGiftOffer> {
+  const response = await api.get<
+    ApiSpecialGiftOfferResponse | ApiSpecialGiftOffer | { data: ApiSpecialGiftOffer }
+  >(promotionEndpoints.specialGiftOffer(offerId))
+
+  const offer =
+    response && typeof response === "object" && "data" in response
+      ? (response as ApiSpecialGiftOfferResponse | { data: ApiSpecialGiftOffer }).data
+      : (response as ApiSpecialGiftOffer)
+
+  if (!offer || typeof offer !== "object" || offer.id == null) {
+    throw new Error("Special offer not found")
+  }
+
+  return mapApiSpecialGiftOfferToSpecialGiftOffer(offer)
 }

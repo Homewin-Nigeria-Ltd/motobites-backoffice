@@ -8,6 +8,9 @@ export const PROMOTIONS_ROUTES = {
   createGiftcard: "/promotions/giftcards/new",
   editGiftcard: (giftcardId: string | number) =>
     `/promotions/giftcards/${encodeURIComponent(String(giftcardId))}/edit`,
+  createSpecialGiftOffer: "/promotions/special-offers/new",
+  editSpecialGiftOffer: (offerId: string | number) =>
+    `/promotions/special-offers/${encodeURIComponent(String(offerId))}/edit`,
 } as const
 
 export const giftcardCategoryOptions = [
@@ -108,3 +111,36 @@ export function getOfferDetailOptionByDiscount(
       option.discountValue === discountValue
   )
 }
+
+export const offerUsageLimitOptions = [
+  {
+    value: "once_per_customer",
+    label: "Once per customer",
+  },
+  {
+    value: "multiple",
+    label: "Multiple times per customer",
+  },
+] as const
+
+export type OfferUsageLimit =
+  (typeof offerUsageLimitOptions)[number]["value"]
+
+export const offerEligibleUsersOptions = [
+  { value: "all", label: "All customers" },
+  { value: "new_customers", label: "New customers only" },
+  { value: "selected_customers", label: "Selected customers" },
+  { value: "customer_groups", label: "Specific customer groups" },
+  { value: "staff", label: "Staff only" },
+] as const
+
+export type OfferEligibleUsers =
+  (typeof offerEligibleUsersOptions)[number]["value"]
+
+export const offerStatusOptions = [
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
+  { value: "paused", label: "Paused" },
+] as const
+
+export type OfferFormStatus = (typeof offerStatusOptions)[number]["value"]

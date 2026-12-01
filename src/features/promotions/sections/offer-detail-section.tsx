@@ -13,9 +13,11 @@ import { userInsightColumns } from "@/features/promotions/columns/user-insight-c
 import { OfferAcquisitionInsightCard } from "@/features/promotions/components/offer-acquisition-insight-card"
 import { OfferCheckoutsInsightCard } from "@/features/promotions/components/offer-checkouts-insight-card"
 import { OfferRevenueInsightCard } from "@/features/promotions/components/offer-revenue-insight-card"
+import { OfferUsageStats } from "@/features/promotions/components/offer-usage-stats"
 import { PROMOTIONS_ROUTES } from "@/features/promotions/constants"
 import { useDeleteOffer } from "@/features/promotions/hooks/use-promotion-mutations"
 import { usePromotionOffer } from "@/features/promotions/hooks/use-promotion-queries"
+import { getPromotionStatusBadgeClassName } from "@/features/promotions/utils/offer"
 import { AppLoader } from "@/components/ui/app-loader"
 import { BaseAlertDialog } from "@/components/ui/base-alert-dialog"
 import { Badge } from "@/components/ui/badge"
@@ -42,6 +44,7 @@ export function OfferDetailSection({ offerId }: OfferDetailSectionProps) {
   const [rowSelection, setRowSelection] = useState({})
   const [deleteOpen, setDeleteOpen] = useState(false)
 
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns unstable function refs
   const table = useReactTable({
     data: data?.userInsight ?? [],
     columns: userInsightColumns,
@@ -71,8 +74,7 @@ export function OfferDetailSection({ offerId }: OfferDetailSectionProps) {
     )
   }
 
-  const { offer, promotionInsight } = data
-  const isActive = offer.status === "active"
+  const { offer, promotionInsight, usageTracking } = data
 
   return (
     <>
@@ -93,9 +95,7 @@ export function OfferDetailSection({ offerId }: OfferDetailSectionProps) {
                 variant="secondary"
                 className={cn(
                   "rounded-full border-0 px-2.5 py-1 text-xs font-medium",
-                  isActive
-                    ? "bg-emerald-500/10 text-emerald-700"
-                    : "bg-muted text-muted-foreground"
+                  getPromotionStatusBadgeClassName(offer.status)
                 )}
               >
                 {offer.statusLabel}
@@ -131,6 +131,8 @@ export function OfferDetailSection({ offerId }: OfferDetailSectionProps) {
           </Button>
         </div>
       </div>
+
+      <OfferUsageStats usage={usageTracking} />
 
       <section className="space-y-4">
         <h2 className="text-lg font-semibold tracking-tight text-foreground">

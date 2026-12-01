@@ -8,4 +8,11 @@ export const promotionKeys = {
   giftCards: () => [...promotionKeys.all, "gift-cards"] as const,
   giftCard: (giftcardId: string) =>
     [...promotionKeys.all, "gift-card", giftcardId] as const,
+  customerGroups: () => [...promotionKeys.all, "customer-groups"] as const,
+  customerGroup: (groupId: string) =>
+    [...promotionKeys.all, "customer-group", groupId] as const,
+  specialGiftOffers: () =>
+    [...promotionKeys.all, "special-gift-offers"] as const,
+  specialGiftOffer: (offerId: string) =>
+    [...promotionKeys.all, "special-gift-offer", offerId] as const,
 } as const
