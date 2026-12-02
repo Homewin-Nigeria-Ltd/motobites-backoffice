@@ -1,4 +1,6 @@
 const promotionsPath = "/admin/promotions-management"
+const deliveryFeeDiscountsPath =
+  "/admin/delivery-management/delivery-fee-discounts"
 
 export const promotionServerEndpoints = {
   offers: `${promotionsPath}/offers`,
@@ -13,6 +15,15 @@ export const promotionServerEndpoints = {
   specialGiftOffers: `${promotionsPath}/special-gift-offers`,
   specialGiftOffer: (id: string | number) =>
     `${promotionsPath}/special-gift-offers/${encodeURIComponent(String(id))}`,
+  deliveryFeeDiscounts: deliveryFeeDiscountsPath,
+  deliveryFeeDiscount: (id: string | number) =>
+    `${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}`,
+  deliveryFeeDiscountStatus: (id: string | number) =>
+    `${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}/status`,
+  deliveryFeeDiscountReport: (id: string | number) =>
+    `${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}/report`,
+  deliveryFeeDiscountExport: (id: string | number) =>
+    `${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}/export`,
 } as const
 
 export const promotionEndpoints = {
@@ -28,4 +39,13 @@ export const promotionEndpoints = {
   specialGiftOffers: `/api/proxy${promotionsPath}/special-gift-offers`,
   specialGiftOffer: (id: string | number) =>
     `/api/proxy${promotionsPath}/special-gift-offers/${encodeURIComponent(String(id))}`,
+  deliveryFeeDiscounts: `/api/proxy${deliveryFeeDiscountsPath}`,
+  deliveryFeeDiscount: (id: string | number) =>
+    `/api/proxy${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}`,
+  deliveryFeeDiscountStatus: (id: string | number) =>
+    `/api/proxy${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}/status`,
+  deliveryFeeDiscountReport: (id: string | number) =>
+    `/api/proxy${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}/report`,
+  deliveryFeeDiscountExport: (id: string | number) =>
+    `/api/proxy${deliveryFeeDiscountsPath}/${encodeURIComponent(String(id))}/export`,
 } as const

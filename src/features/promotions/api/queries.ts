@@ -5,6 +5,10 @@ import type {
   ApiCustomerGroup,
   ApiCustomerGroupResponse,
   ApiCustomerGroupsResponse,
+  ApiDeliveryFeeDiscount,
+  ApiDeliveryFeeDiscountReportResponse,
+  ApiDeliveryFeeDiscountResponse,
+  ApiDeliveryFeeDiscountsResponse,
   ApiGiftcard,
   ApiGiftcardsResponse,
   ApiOffer,
@@ -15,6 +19,8 @@ import type {
   ApiSpecialGiftOfferResponse,
   ApiSpecialGiftOffersResponse,
   CustomerGroup,
+  DeliveryFeeDiscount,
+  DeliveryFeeDiscountReport,
   Giftcard,
   Offer,
   OfferDetail,
@@ -22,6 +28,10 @@ import type {
   SpecialGiftOffer,
 } from "../types"
 import { mapApiCustomerGroupToCustomerGroup } from "../utils/customer-group"
+import {
+  mapApiDeliveryFeeDiscountReport,
+  mapApiDeliveryFeeDiscountToDeliveryFeeDiscount,
+} from "../utils/delivery-fee-discount"
 import { mapApiGiftcardToGiftcard } from "../utils/giftcard"
 import { mapApiOfferToOffer } from "../utils/offer"
 import { mapApiOfferDetailData } from "../utils/offer-detail"
@@ -179,6 +189,26 @@ export const promotionQueries = {
       queryFn: () => fetchSpecialGiftOffer(offerId),
       enabled: Boolean(offerId),
     }),
+
+  deliveryFeeDiscounts: () =>
+    queryOptions({
+      queryKey: promotionKeys.deliveryFeeDiscounts(),
+      queryFn: () => fetchDeliveryFeeDiscounts(),
+    }),
+
+  deliveryFeeDiscount: (discountId: string) =>
+    queryOptions({
+      queryKey: promotionKeys.deliveryFeeDiscount(discountId),
+      queryFn: () => fetchDeliveryFeeDiscount(discountId),
+      enabled: Boolean(discountId),
+    }),
+
+  deliveryFeeDiscountReport: (discountId: string) =>
+    queryOptions({
+      queryKey: promotionKeys.deliveryFeeDiscountReport(discountId),
+      queryFn: () => fetchDeliveryFeeDiscountReport(discountId),
+      enabled: Boolean(discountId),
+    }),
 }
 
 async function fetchSpecialGiftOffers(): Promise<SpecialGiftOffer[]> {
@@ -210,4 +240,55 @@ async function fetchSpecialGiftOffer(offerId: string): Promise<SpecialGiftOffer>
   }
 
   return mapApiSpecialGiftOfferToSpecialGiftOffer(offer)
+}
+
+async function fetchDeliveryFeeDiscounts(): Promise<DeliveryFeeDiscount[]> {
+  const response = await api.get<
+    | ApiDeliveryFeeDiscountsResponse
+    | ApiDeliveryFeeDiscount[]
+    | { data: ApiDeliveryFeeDiscount[] }
+  >(promotionEndpoints.deliveryFeeDiscounts)
+
+  const campaigns = Array.isArray(response)
+    ? response
+    : Array.isArray((response as ApiDeliveryFeeDiscountsResponse)?.data)
+      ? (response as ApiDeliveryFeeDiscountsResponse).data
+      : []
+
+  return campaigns.map(mapApiDeliveryFeeDiscountToDeliveryFeeDiscount)
+}
+
+async function fetchDeliveryFeeDiscount(
+  discountId: string
+): Promise<DeliveryFeeDiscount> {
+  const response = await api.get<
+    | ApiDeliveryFeeDiscountResponse
+    | ApiDeliveryFeeDiscount
+    | { data: ApiDeliveryFeeDiscount }
+  >(promotionEndpoints.deliveryFeeDiscount(discountId))
+
+  const campaign =
+    response && typeof response === "object" && "data" in response
+      ? (
+          response as
+            | ApiDeliveryFeeDiscountResponse
+            | { data: ApiDeliveryFeeDiscount }
+        ).data
+      : (response as ApiDeliveryFeeDiscount)
+
+  if (!campaign || typeof campaign !== "object" || campaign.id == null) {
+    throw new Error("Delivery fee discount not found")
+  }
+
+  return mapApiDeliveryFeeDiscountToDeliveryFeeDiscount(campaign)
+}
+
+async function fetchDeliveryFeeDiscountReport(
+  discountId: string
+): Promise<DeliveryFeeDiscountReport> {
+  const response = await api.get<ApiDeliveryFeeDiscountReportResponse>(
+    promotionEndpoints.deliveryFeeDiscountReport(discountId)
+  )
+
+  return mapApiDeliveryFeeDiscountReport(response)
 }

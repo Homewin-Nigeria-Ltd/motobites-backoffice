@@ -31,3 +31,15 @@ export function useCustomerGroup(groupId: string, enabled = true) {
 export function useSpecialGiftOffers() {
   return useQuery(promotionQueries.specialGiftOffers())
 }
+
+export function useDeliveryFeeDiscounts() {
+  return useQuery(promotionQueries.deliveryFeeDiscounts())
+}
+
+export function useDeliveryFeeDiscount(discountId: string) {
+  return useQuery(promotionQueries.deliveryFeeDiscount(discountId))
+}
+
+export function useDeliveryFeeDiscountReport(discountId: string) {
+  return useQuery(promotionQueries.deliveryFeeDiscountReport(discountId))
+}
