@@ -15,4 +15,10 @@ export const promotionKeys = {
     [...promotionKeys.all, "special-gift-offers"] as const,
   specialGiftOffer: (offerId: string) =>
     [...promotionKeys.all, "special-gift-offer", offerId] as const,
+  deliveryFeeDiscounts: () =>
+    [...promotionKeys.all, "delivery-fee-discounts"] as const,
+  deliveryFeeDiscount: (discountId: string) =>
+    [...promotionKeys.all, "delivery-fee-discount", discountId] as const,
+  deliveryFeeDiscountReport: (discountId: string) =>
+    [...promotionKeys.all, "delivery-fee-discount-report", discountId] as const,
 } as const

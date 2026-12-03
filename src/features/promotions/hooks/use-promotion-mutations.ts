@@ -278,3 +278,92 @@ export function useDeleteSpecialGiftOffer() {
     isPending: mutation.isPending,
   }
 }
+
+export function useCreateDeliveryFeeDiscount() {
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    ...promotionMutations.createDeliveryFeeDiscount,
+    onSuccess: (result) => {
+      if (!result.success) {
+        toast.error(result.error)
+        return
+      }
+
+      void queryClient.invalidateQueries({
+        queryKey: promotionKeys.deliveryFeeDiscounts(),
+      })
+      toast.success("Delivery fee discount created")
+    },
+    onError: () => {
+      toast.error("Failed to create delivery fee discount. Please try again.")
+    },
+  })
+
+  return {
+    createDeliveryFeeDiscount: mutation.mutateAsync,
+    isPending: mutation.isPending,
+  }
+}
+
+export function useUpdateDeliveryFeeDiscount() {
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    ...promotionMutations.updateDeliveryFeeDiscount,
+    onSuccess: (result, variables) => {
+      if (!result.success) {
+        toast.error(result.error)
+        return
+      }
+
+      void queryClient.invalidateQueries({
+        queryKey: promotionKeys.deliveryFeeDiscounts(),
+      })
+      void queryClient.invalidateQueries({
+        queryKey: promotionKeys.deliveryFeeDiscount(variables.discountId),
+      })
+      toast.success("Delivery fee discount updated")
+    },
+    onError: () => {
+      toast.error("Failed to update delivery fee discount. Please try again.")
+    },
+  })
+
+  return {
+    updateDeliveryFeeDiscount: mutation.mutateAsync,
+    isPending: mutation.isPending,
+  }
+}
+
+export function useUpdateDeliveryFeeDiscountStatus() {
+  const queryClient = useQueryClient()
+
+  const mutation = useMutation({
+    ...promotionMutations.updateDeliveryFeeDiscountStatus,
+    onSuccess: (result, variables) => {
+      if (!result.success) {
+        toast.error(result.error)
+        return
+      }
+
+      void queryClient.invalidateQueries({
+        queryKey: promotionKeys.deliveryFeeDiscounts(),
+      })
+      void queryClient.invalidateQueries({
+        queryKey: promotionKeys.deliveryFeeDiscount(variables.discountId),
+      })
+      toast.success(
+        variables.is_enabled ? "Campaign enabled" : "Campaign paused"
+      )
+    },
+    onError: () => {
+      toast.error("Failed to update campaign status. Please try again.")
+    },
+  })
+
+  return {
+    updateDeliveryFeeDiscountStatus: mutation.mutateAsync,
+    isPending: mutation.isPending,
+  }
+}

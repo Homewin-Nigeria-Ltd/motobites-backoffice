@@ -433,3 +433,113 @@ export type UpdateSpecialGiftOfferInput = {
   offerId: string
   input: SpecialGiftOfferInput
 }
+
+export type DeliveryFeeDiscount = {
+  id: string
+  name: string
+  description: string
+  discountType: string
+  discountValue: number | null
+  maxDiscount: number | null
+  minimumOrderValue: number | null
+  maximumDiscountPerOrder: number | null
+  startsAt: string
+  endsAt: string
+  applicableDays: string[]
+  locationIds: string[]
+  customerSegment: string
+  maxUsesPerCustomer: number | null
+  usageLimit: number | null
+  redemptionPolicy: string
+  status: string
+  statusLabel: string
+  isEnabled: boolean
+  usageCount: number | null
+  customersRedeemed: number | null
+  totalDiscountsGranted: number | null
+  ordersCount: number | null
+}
+
+export type ApiDeliveryFeeDiscount = {
+  id: number
+  name?: string | null
+  description?: string | null
+  discount_type?: string | null
+  discount_value?: number | string | null
+  max_discount?: number | string | null
+  minimum_order_value?: number | string | null
+  maximum_discount_per_order?: number | string | null
+  starts_at?: string | null
+  ends_at?: string | null
+  applicable_days?: Array<string | number> | null
+  locations?: unknown[] | null
+  customer_segment?: string | null
+  max_uses_per_customer?: number | null
+  usage_limit?: number | null
+  redemption_policy?: string | null
+  status?: string | null
+  status_label?: string | null
+  is_enabled?: boolean | null
+  usage_count?: number | null
+  total_uses?: number | null
+  customers_redeemed?: number | null
+  total_discounts_granted?: number | string | null
+  total_discount_granted?: number | string | null
+  orders_count?: number | null
+  usage_summary?: {
+    total_uses?: number | null
+    customers_redeemed?: number | null
+    total_discounts_granted?: number | string | null
+    orders_count?: number | null
+  } | null
+}
+
+export type DeliveryFeeDiscountReport = {
+  customersRedeemed: number | null
+  totalDiscountsGranted: number | null
+  ordersCount: number | null
+  usageCount: number | null
+}
+
+export type ApiDeliveryFeeDiscountReportResponse = {
+  success?: boolean
+  data?: Record<string, unknown>
+} & Record<string, unknown>
+
+export type ApiDeliveryFeeDiscountsResponse = {
+  success?: boolean
+  data: ApiDeliveryFeeDiscount[]
+}
+
+export type ApiDeliveryFeeDiscountResponse = {
+  success?: boolean
+  data: ApiDeliveryFeeDiscount
+}
+
+export type DeliveryFeeDiscountInput = {
+  name: string
+  description: string
+  discount_type: string
+  discount_value?: number
+  max_discount?: number | null
+  minimum_order_value?: number | null
+  maximum_discount_per_order?: number | null
+  starts_at: string
+  ends_at: string
+  applicable_days: string[]
+  locations: string[]
+  customer_segment: string
+  max_uses_per_customer?: number | null
+  usage_limit?: number | null
+  redemption_policy: string
+}
+
+export type UpdateDeliveryFeeDiscountInput = {
+  discountId: string
+  input: DeliveryFeeDiscountInput
+}
+
+export type UpdateDeliveryFeeDiscountStatusInput = {
+  discountId: string
+  is_enabled: boolean
+}

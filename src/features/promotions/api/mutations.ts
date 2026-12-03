@@ -12,15 +12,23 @@ import {
   updateOfferAction,
 } from "../actions/offer.actions"
 import {
+  createDeliveryFeeDiscountAction,
+  updateDeliveryFeeDiscountAction,
+  updateDeliveryFeeDiscountStatusAction,
+} from "../actions/delivery-fee-discount.actions"
+import {
   createSpecialGiftOfferAction,
   deleteSpecialGiftOfferAction,
   updateSpecialGiftOfferAction,
 } from "../actions/special-gift-offer.actions"
 import type {
   CustomerGroupInput,
+  DeliveryFeeDiscountInput,
   OfferInput,
   SpecialGiftOfferInput,
   UpdateCustomerGroupInput,
+  UpdateDeliveryFeeDiscountInput,
+  UpdateDeliveryFeeDiscountStatusInput,
   UpdateOfferInput,
   UpdateSpecialGiftOfferInput,
 } from "../types"
@@ -60,5 +68,20 @@ export const promotionMutations = {
   },
   deleteSpecialGiftOffer: {
     mutationFn: (offerId: string) => deleteSpecialGiftOfferAction(offerId),
+  },
+  createDeliveryFeeDiscount: {
+    mutationFn: (input: DeliveryFeeDiscountInput) =>
+      createDeliveryFeeDiscountAction(input),
+  },
+  updateDeliveryFeeDiscount: {
+    mutationFn: ({ discountId, input }: UpdateDeliveryFeeDiscountInput) =>
+      updateDeliveryFeeDiscountAction(discountId, input),
+  },
+  updateDeliveryFeeDiscountStatus: {
+    mutationFn: ({
+      discountId,
+      is_enabled,
+    }: UpdateDeliveryFeeDiscountStatusInput) =>
+      updateDeliveryFeeDiscountStatusAction(discountId, is_enabled),
   },
 } as const

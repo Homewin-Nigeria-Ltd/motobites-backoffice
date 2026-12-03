@@ -11,7 +11,64 @@ export const PROMOTIONS_ROUTES = {
   createSpecialGiftOffer: "/promotions/special-offers/new",
   editSpecialGiftOffer: (offerId: string | number) =>
     `/promotions/special-offers/${encodeURIComponent(String(offerId))}/edit`,
+  createDeliveryFeeDiscount: "/promotions/delivery-fee-discounts/new",
+  detailDeliveryFeeDiscount: (discountId: string | number) =>
+    `/promotions/delivery-fee-discounts/${encodeURIComponent(String(discountId))}`,
+  editDeliveryFeeDiscount: (discountId: string | number) =>
+    `/promotions/delivery-fee-discounts/${encodeURIComponent(String(discountId))}/edit`,
 } as const
+
+export const deliveryFeeDiscountTypeOptions = [
+  { value: "percentage", label: "Percentage" },
+  { value: "fixed", label: "Fixed amount" },
+  { value: "free_delivery", label: "Free delivery" },
+] as const
+
+export type DeliveryFeeDiscountType =
+  (typeof deliveryFeeDiscountTypeOptions)[number]["value"]
+
+export const deliveryFeeCustomerSegmentOptions = [
+  { value: "all", label: "All customers" },
+  { value: "new", label: "New customers" },
+  { value: "existing", label: "Existing customers" },
+] as const
+
+export type DeliveryFeeCustomerSegment =
+  (typeof deliveryFeeCustomerSegmentOptions)[number]["value"]
+
+export const deliveryFeeRedemptionPolicyOptions = [
+  { value: "release_on_failure", label: "Release on failure (default)" },
+  { value: "consume_on_order", label: "Consume on order" },
+] as const
+
+export type DeliveryFeeRedemptionPolicy =
+  (typeof deliveryFeeRedemptionPolicyOptions)[number]["value"]
+
+export const deliveryFeeApplicableDayOptions = [
+  { value: "monday", label: "Monday" },
+  { value: "tuesday", label: "Tuesday" },
+  { value: "wednesday", label: "Wednesday" },
+  { value: "thursday", label: "Thursday" },
+  { value: "friday", label: "Friday" },
+  { value: "saturday", label: "Saturday" },
+  { value: "sunday", label: "Sunday" },
+] as const
+
+export type DeliveryFeeApplicableDay =
+  (typeof deliveryFeeApplicableDayOptions)[number]["value"]
+
+export const deliveryFeeWeekdayValues = [
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+] as const satisfies readonly DeliveryFeeApplicableDay[]
+
+export const deliveryFeeWeekendValues = [
+  "saturday",
+  "sunday",
+] as const satisfies readonly DeliveryFeeApplicableDay[]
 
 export const giftcardCategoryOptions = [
   { value: "birthday", label: "Birthday" },
