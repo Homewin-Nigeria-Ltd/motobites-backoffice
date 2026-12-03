@@ -90,7 +90,10 @@ export function BaseModal({
   ) : null
 
   const main = asForm ? (
-    <form onSubmit={onSubmit} className="flex flex-col">
+    <form
+      onSubmit={onSubmit}
+      className={cn("flex flex-col", isDetail && "min-h-0 flex-1")}
+    >
       {body}
       {footerNode}
     </form>
@@ -110,7 +113,7 @@ export function BaseModal({
           modalSizeClass[resolvedSize],
           "gap-0 overflow-hidden p-0",
           isDetail &&
-            "flex max-h-[min(92dvh,calc(100vh-2rem))] flex-col",
+            "flex max-h-[calc(100dvh-1.5rem)] flex-col sm:max-h-[min(90dvh,calc(100dvh-4rem))]",
           className
         )}
       >

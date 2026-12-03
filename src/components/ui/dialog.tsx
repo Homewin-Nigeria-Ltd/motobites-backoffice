@@ -67,7 +67,7 @@ function DialogContent({
         )}
         {...props}
       >
-        <OverlayPortalContainer className="flex w-full flex-col">
+        <OverlayPortalContainer className="flex min-h-0 w-full flex-1 flex-col">
           {children}
         </OverlayPortalContainer>
         {showCloseButton && (
