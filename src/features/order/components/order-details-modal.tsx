@@ -168,6 +168,17 @@ export function OrderDetailsModal({
             >
               {order.is_gift || order.gift ? "Gift" : "Not a gift"}
             </Badge>
+            <Badge
+              variant="secondary"
+              className={cn(
+                "w-fit rounded-full border-0 px-3 py-1 text-xs font-medium",
+                order.is_pickup
+                  ? "bg-primary/10 text-primary"
+                  : "bg-muted text-muted-foreground"
+              )}
+            >
+              {order.is_pickup ? "Pickup" : "Delivery"}
+            </Badge>
           </div>
           <h2 className="text-xl font-semibold leading-tight text-foreground">
             {order.item.name}

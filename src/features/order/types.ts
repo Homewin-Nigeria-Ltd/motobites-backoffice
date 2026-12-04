@@ -230,6 +230,7 @@ export type ApiOrderDetailData = {
   order_number: string
   status: string
   display_status: string
+  is_pickup?: boolean
   item: {
     name: string
     image: string | null
