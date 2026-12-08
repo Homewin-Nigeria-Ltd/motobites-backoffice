@@ -1,9 +1,17 @@
 "use client"
 
 import { useFulfillmentBranches } from "@/features/restaurant/hooks/use-restaurant-queries"
-import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldLabel } from "@/components/ui/field"
-import { Label } from "@/components/ui/label"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+const ALL_LOCATIONS_VALUE = "__all__"
+const selectTriggerClassName = "h-11 w-full"
 
 type LocationsFieldProps = {
   value: string[]
@@ -18,52 +26,46 @@ export function LocationsField({
 }: LocationsFieldProps) {
   const { data: branches = [], isPending } = useFulfillmentBranches()
   const activeBranches = branches.filter((branch) => branch.isActive)
-  const selected = new Set(value)
-
-  const toggleLocation = (id: string, checked: boolean) => {
-    if (checked) {
-      onChange([...value, id])
-      return
-    }
-    onChange(value.filter((item) => item !== id))
-  }
+  const selectedValue =
+    value.length === 0 ? ALL_LOCATIONS_VALUE : value[0]
 
   return (
     <Field>
-      <FieldLabel>Delivery locations</FieldLabel>
-      <p className="text-xs text-muted-foreground">
-        Leave empty to cover all fulfillment branches.
+      <FieldLabel>Delivery location</FieldLabel>
+      <p className="mb-2 text-xs text-muted-foreground">
+        Choose a fulfillment branch, or all locations.
       </p>
-      {isPending ? (
-        <p className="mt-3 text-sm text-muted-foreground">Loading locations...</p>
-      ) : activeBranches.length === 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">
-          No fulfillment branches available.
-        </p>
-      ) : (
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {activeBranches.map((branch) => {
-            const id = `delivery-fee-location-${branch.id}`
-            const checked = selected.has(branch.id)
-
-            return (
-              <div key={branch.id} className="flex items-center gap-2">
-                <Checkbox
-                  id={id}
-                  checked={checked}
-                  disabled={disabled}
-                  onCheckedChange={(next) =>
-                    toggleLocation(branch.id, next === true)
-                  }
-                />
-                <Label htmlFor={id} className="text-sm font-normal">
-                  {branch.name}
-                </Label>
-              </div>
-            )
-          })}
-        </div>
-      )}
+      <Select
+        value={selectedValue}
+        onValueChange={(next) => {
+          if (next === ALL_LOCATIONS_VALUE) {
+            onChange([])
+            return
+          }
+          onChange([next])
+        }}
+        disabled={disabled || isPending || activeBranches.length === 0}
+      >
+        <SelectTrigger className={selectTriggerClassName}>
+          <SelectValue
+            placeholder={
+              isPending
+                ? "Loading locations..."
+                : activeBranches.length === 0
+                  ? "No locations available"
+                  : "Select location"
+            }
+          />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={ALL_LOCATIONS_VALUE}>All locations</SelectItem>
+          {activeBranches.map((branch) => (
+            <SelectItem key={branch.id} value={branch.id}>
+              {branch.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </Field>
   )
 }
