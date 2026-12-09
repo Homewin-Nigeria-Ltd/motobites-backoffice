@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
@@ -26,12 +27,14 @@ export function BroadcastNotificationSection() {
   const [message, setMessage] = useState("")
   const [audience, setAudience] = useState<Audience>("all")
   const [selected, setSelected] = useState<BroadcastCustomerOption[]>([])
+  const [oneSuccessfulOrder, setOneSuccessfulOrder] = useState(false)
   const { value: search, setValue: setSearch, debouncedValue } =
     useDebouncedSearch("")
   const { sendBroadcast, isPending } = useBroadcastNotification()
   const { data: customers = [], isFetching } = useBroadcastCustomers(
     debouncedValue,
-    audience === "selected"
+    audience === "selected",
+    oneSuccessfulOrder
   )
 
   const toggleCustomer = (customer: BroadcastCustomerOption) => {
@@ -76,6 +79,7 @@ export function BroadcastNotificationSection() {
       setMessage("")
       setSelected([])
       setSearch("")
+      setOneSuccessfulOrder(false)
       setAudience("all")
     } catch {
       // The mutation already reports the error.
@@ -199,6 +203,22 @@ export function BroadcastNotificationSection() {
               placeholder="Search customers"
               disabled={isPending}
             />
+
+            <div className="flex items-center gap-2 rounded-xl border border-border px-3 py-2">
+              <Switch
+                id="broadcast-one-successful-order"
+                checked={oneSuccessfulOrder}
+                onCheckedChange={setOneSuccessfulOrder}
+                disabled={isPending}
+                aria-label="One successful order"
+              />
+              <Label
+                htmlFor="broadcast-one-successful-order"
+                className="cursor-pointer text-sm font-normal"
+              >
+                One successful order
+              </Label>
+            </div>
 
             <div className="max-h-64 overflow-y-auto rounded-xl border border-border">
               {isFetching && customers.length === 0 ? (

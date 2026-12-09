@@ -51,6 +51,10 @@ async function fetchCustomerList(
     query.amount = params.amount
   }
 
+  if (params.successful_orders === 1) {
+    query.successful_orders = 1
+  }
+
   const response = await api.get<ApiCustomerListResponse>(
     isStaffTab ? customerEndpoints.staff : customerEndpoints.list,
     query

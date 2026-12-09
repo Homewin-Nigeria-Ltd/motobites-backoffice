@@ -169,6 +169,8 @@ export type CustomerListParams = {
   fulfillment_branch_id?: number | null
   category?: CustomerFundingCategory
   amount?: number
+  /** Exactly one delivered order. Send as `1` when filtering. */
+  successful_orders?: 1
 }
 
 export type CustomerListMeta = {

@@ -6,6 +6,7 @@ import type {
   CustomerTab,
 } from "@/features/customers/types"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
@@ -13,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
 
 const FUNDING_CATEGORY_OPTIONS: {
   value: CustomerFundingCategory
@@ -32,6 +34,8 @@ type CustomerToolbarProps = {
   onCategoryChange: (value: CustomerFundingCategory) => void
   amount: string
   onAmountChange: (value: string) => void
+  oneSuccessfulOrder: boolean
+  onOneSuccessfulOrderChange: (value: boolean) => void
 }
 
 export function CustomerToolbar({
@@ -43,6 +47,8 @@ export function CustomerToolbar({
   onCategoryChange,
   amount,
   onAmountChange,
+  oneSuccessfulOrder,
+  onOneSuccessfulOrderChange,
 }: CustomerToolbarProps) {
   return (
     <div className="flex w-full flex-col gap-4 border-b border-border px-4 py-4">
@@ -89,6 +95,20 @@ export function CustomerToolbar({
           onChange={(event) => onAmountChange(event.target.value)}
           className="h-10 sm:w-40"
         />
+        <div className="flex h-10 items-center gap-2 rounded-md border border-border bg-background px-3 sm:ml-auto">
+          <Switch
+            id="customer-one-successful-order"
+            checked={oneSuccessfulOrder}
+            onCheckedChange={onOneSuccessfulOrderChange}
+            aria-label="One successful order"
+          />
+          <Label
+            htmlFor="customer-one-successful-order"
+            className="cursor-pointer text-sm font-normal whitespace-nowrap"
+          >
+            One successful order
+          </Label>
+        </div>
       </div>
     </div>
   )
