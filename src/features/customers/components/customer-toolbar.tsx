@@ -5,6 +5,7 @@ import type {
   CustomerFundingCategory,
   CustomerTab,
 } from "@/features/customers/types"
+import { Icons } from "@/components/ui/icons"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -15,6 +16,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 const FUNDING_CATEGORY_OPTIONS: {
   value: CustomerFundingCategory
@@ -100,14 +106,28 @@ export function CustomerToolbar({
             id="customer-one-successful-order"
             checked={oneSuccessfulOrder}
             onCheckedChange={onOneSuccessfulOrderChange}
-            aria-label="One successful order"
+            aria-label="One-Time Buyers"
           />
           <Label
             htmlFor="customer-one-successful-order"
             className="cursor-pointer text-sm font-normal whitespace-nowrap"
           >
-            One successful order
+            One-Time Buyers
           </Label>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                className="text-muted-foreground/70 transition-colors hover:text-muted-foreground"
+                aria-label="More info about One-Time Buyers"
+              >
+                <Icons.circleHelp className="size-3.5" aria-hidden />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="top">
+              Customers who ordered once and didn&apos;t buy again on MotoBites
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
     </div>

@@ -5,10 +5,16 @@ import { useState, type FormEvent } from "react"
 import { useDebouncedSearch } from "@/features/restaurant/hooks/use-debounced-search"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { Icons } from "@/components/ui/icons"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
 
@@ -210,14 +216,29 @@ export function BroadcastNotificationSection() {
                 checked={oneSuccessfulOrder}
                 onCheckedChange={setOneSuccessfulOrder}
                 disabled={isPending}
-                aria-label="One successful order"
+                aria-label="One-Time Buyers"
               />
               <Label
                 htmlFor="broadcast-one-successful-order"
                 className="cursor-pointer text-sm font-normal"
               >
-                One successful order
+                One-Time Buyers
               </Label>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    className="text-muted-foreground/70 transition-colors hover:text-muted-foreground"
+                    aria-label="More info about One-Time Buyers"
+                  >
+                    <Icons.circleHelp className="size-3.5" aria-hidden />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="top">
+                  Customers who ordered once and didn&apos;t buy again on
+                  MotoBites
+                </TooltipContent>
+              </Tooltip>
             </div>
 
             <div className="max-h-64 overflow-y-auto rounded-xl border border-border">
