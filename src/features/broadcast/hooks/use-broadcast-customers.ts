@@ -15,7 +15,10 @@ function resolveUserId(customer: ApiCustomer) {
   return Number.isFinite(userId) ? userId : null
 }
 
-async function fetchBroadcastCustomers(search: string) {
+async function fetchBroadcastCustomers(
+  search: string,
+  oneSuccessfulOrder: boolean
+) {
   const query: Record<string, string | number> = {
     tab: "all",
     page: 1,
@@ -24,6 +27,10 @@ async function fetchBroadcastCustomers(search: string) {
 
   if (search.trim()) {
     query.search = search.trim()
+  }
+
+  if (oneSuccessfulOrder) {
+    query.successful_orders = 1
   }
 
   const response = await api.get<ApiCustomerListResponse>(
@@ -48,10 +55,14 @@ async function fetchBroadcastCustomers(search: string) {
   })
 }
 
-export function useBroadcastCustomers(search: string, enabled: boolean) {
+export function useBroadcastCustomers(
+  search: string,
+  enabled: boolean,
+  oneSuccessfulOrder = false
+) {
   return useQuery({
-    queryKey: ["broadcast", "customers", search],
-    queryFn: () => fetchBroadcastCustomers(search),
+    queryKey: ["broadcast", "customers", search, oneSuccessfulOrder],
+    queryFn: () => fetchBroadcastCustomers(search, oneSuccessfulOrder),
     enabled,
   })
 }

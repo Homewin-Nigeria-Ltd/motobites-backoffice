@@ -28,6 +28,7 @@ export function CustomerManagementSection() {
   const [category, setCategory] = useState<CustomerFundingCategory>()
   const [amountInput, setAmountInput] = useState("")
   const [amount, setAmount] = useState<number>()
+  const [oneSuccessfulOrder, setOneSuccessfulOrder] = useState(false)
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: DEFAULT_PAGE_SIZE,
@@ -61,6 +62,7 @@ export function CustomerManagementSection() {
     fulfillment_branch_id: branchId ?? undefined,
     category,
     amount,
+    successful_orders: oneSuccessfulOrder ? 1 : undefined,
   })
 
   const handleTabChange = (value: CustomerTab) => {
@@ -80,6 +82,11 @@ export function CustomerManagementSection() {
 
   const handleAmountChange = (value: string) => {
     setAmountInput(value)
+    setPagination((current) => ({ ...current, pageIndex: 0 }))
+  }
+
+  const handleOneSuccessfulOrderChange = (value: boolean) => {
+    setOneSuccessfulOrder(value)
     setPagination((current) => ({ ...current, pageIndex: 0 }))
   }
 
@@ -125,6 +132,8 @@ export function CustomerManagementSection() {
             onCategoryChange={handleCategoryChange}
             amount={amountInput}
             onAmountChange={handleAmountChange}
+            oneSuccessfulOrder={oneSuccessfulOrder}
+            onOneSuccessfulOrderChange={handleOneSuccessfulOrderChange}
           />
         }
       />
