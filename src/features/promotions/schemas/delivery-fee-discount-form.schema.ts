@@ -107,7 +107,7 @@ export const deliveryFeeDiscountFormDefaults: DeliveryFeeDiscountFormValues = {
   applicableDays: [],
   locationIds: [],
   customerSegment: "all",
-  maxUsesPerCustomer: 1,
+  maxUsesPerCustomer: undefined,
   usageLimit: undefined,
   redemptionPolicy: "release_on_failure",
 }

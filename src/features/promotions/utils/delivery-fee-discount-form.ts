@@ -63,7 +63,7 @@ export function mapDeliveryFeeDiscountToFormValues(
       deliveryFeeCustomerSegmentOptions,
       "all"
     ),
-    maxUsesPerCustomer: toOptionalNumber(campaign.maxUsesPerCustomer) ?? 1,
+    maxUsesPerCustomer: toOptionalNumber(campaign.maxUsesPerCustomer),
     usageLimit: toOptionalNumber(campaign.usageLimit),
     redemptionPolicy: pickOptionValue(
       campaign.redemptionPolicy,
