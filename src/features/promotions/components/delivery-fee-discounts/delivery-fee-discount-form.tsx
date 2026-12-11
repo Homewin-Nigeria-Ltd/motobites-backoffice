@@ -435,7 +435,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
           name="maxUsesPerCustomer"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Max uses per customer</FieldLabel>
+              <FieldLabel>Max uses per customer (optional)</FieldLabel>
               <Input
                 type="number"
                 min="0"
@@ -448,7 +448,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
                       : Number(event.target.value)
                   )
                 }
-                placeholder="e.g. 1"
+                placeholder="Leave blank for no limit"
                 disabled={isPending}
                 className="h-11"
               />
