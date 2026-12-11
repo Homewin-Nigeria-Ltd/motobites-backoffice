@@ -23,10 +23,14 @@ const applicableDayValues = deliveryFeeApplicableDayOptions.map(
   (option) => option.value
 ) as [string, ...string[]]
 
+// Use null (not undefined) for cleared values so react-hook-form does not
+// fall back to defaultValues on edit. Avoid z.coerce.number() — it turns
+// null into 0.
 const optionalNonNegativeNumber = z.preprocess((value) => {
-  if (value === "" || value === null || value === undefined) return undefined
-  return value
-}, z.coerce.number().min(0).optional())
+  if (value === "" || value === null || value === undefined) return null
+  const parsed = typeof value === "number" ? value : Number(value)
+  return Number.isFinite(parsed) ? parsed : null
+}, z.number().min(0).nullable())
 
 export const deliveryFeeDiscountFormSchema = z
   .object({
@@ -99,15 +103,15 @@ export const deliveryFeeDiscountFormDefaults: DeliveryFeeDiscountFormValues = {
   description: "",
   discountType: "percentage",
   discountValue: 20,
-  maxDiscount: undefined,
-  minimumOrderValue: undefined,
-  maximumDiscountPerOrder: undefined,
+  maxDiscount: null,
+  minimumOrderValue: null,
+  maximumDiscountPerOrder: null,
   startsAt: "",
   endsAt: "",
   applicableDays: [],
   locationIds: [],
   customerSegment: "all",
-  maxUsesPerCustomer: undefined,
-  usageLimit: undefined,
+  maxUsesPerCustomer: null,
+  usageLimit: null,
   redemptionPolicy: "release_on_failure",
 }

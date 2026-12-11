@@ -11,6 +11,11 @@ function toEndIso(date: string) {
   return `${date}T23:59:59+01:00`
 }
 
+function toOptionalLimit(value: number | null | undefined) {
+  if (value == null || value <= 0) return null
+  return value
+}
+
 export function buildDeliveryFeeDiscountInput(
   values: DeliveryFeeDiscountFormValues
 ): DeliveryFeeDiscountInput {
@@ -26,8 +31,8 @@ export function buildDeliveryFeeDiscountInput(
     applicable_days: values.applicableDays ?? [],
     locations: values.locationIds ?? [],
     customer_segment: values.customerSegment,
-    max_uses_per_customer: values.maxUsesPerCustomer ?? null,
-    usage_limit: values.usageLimit ?? null,
+    max_uses_per_customer: toOptionalLimit(values.maxUsesPerCustomer),
+    usage_limit: toOptionalLimit(values.usageLimit),
     redemption_policy: values.redemptionPolicy,
   }
 
