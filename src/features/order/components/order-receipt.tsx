@@ -65,7 +65,7 @@ export function OrderReceipt({ order }: { order: ApiOrderDetailData }) {
       : order.amount_paid_formatted
 
   return (
-    <div className="pos-receipt mx-auto w-full max-w-[80mm] bg-white font-mono text-[20px] leading-[1.4] text-black print:text-[20px]">
+    <div className="pos-receipt mx-auto w-full max-w-[80mm] bg-white font-mono text-[14px] leading-[1.4] text-black print:text-[14px]">
       <div className="border border-black/15 p-4 print:border-0 print:p-0">
         <div className="text-center">
           <img
