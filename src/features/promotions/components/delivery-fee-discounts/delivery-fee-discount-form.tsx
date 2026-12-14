@@ -192,7 +192,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
                   onChange={(event) =>
                     field.onChange(
                       event.target.value === ""
-                        ? undefined
+                        ? null
                         : Number(event.target.value)
                     )
                   }
@@ -224,7 +224,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
                 onChange={(event) =>
                   field.onChange(
                     event.target.value === ""
-                      ? undefined
+                      ? null
                       : Number(event.target.value)
                   )
                 }
@@ -253,7 +253,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
                 onChange={(event) =>
                   field.onChange(
                     event.target.value === ""
-                      ? undefined
+                      ? null
                       : Number(event.target.value)
                   )
                 }
@@ -282,7 +282,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
                 onChange={(event) =>
                   field.onChange(
                     event.target.value === ""
-                      ? undefined
+                      ? null
                       : Number(event.target.value)
                   )
                 }
@@ -444,7 +444,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
                 onChange={(event) =>
                   field.onChange(
                     event.target.value === ""
-                      ? undefined
+                      ? null
                       : Number(event.target.value)
                   )
                 }
@@ -473,7 +473,7 @@ export function DeliveryFeeDiscountForm(props: DeliveryFeeDiscountFormProps) {
                 onChange={(event) =>
                   field.onChange(
                     event.target.value === ""
-                      ? undefined
+                      ? null
                       : Number(event.target.value)
                   )
                 }

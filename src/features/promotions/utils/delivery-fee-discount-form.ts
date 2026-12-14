@@ -14,7 +14,7 @@ function toDateInput(value: string) {
 }
 
 function toOptionalNumber(value: number | null | undefined) {
-  return value == null ? undefined : value
+  return value == null ? null : value
 }
 
 function pickOptionValue<T extends string>(
