@@ -34,6 +34,28 @@ export function OrderReceipt({ order }: { order: ApiOrderDetailData }) {
   const kobo = (value?: number) =>
     typeof value === "number" ? stripNaira(formatKoboAmount(value, currency)) : null
 
+  const deliveryCampaignName =
+    reductions?.delivery_campaign?.name?.trim() || null
+  const deliveryCampaignDiscountKobo =
+    typeof reductions?.delivery_campaign_discount_kobo === "number" &&
+    reductions.delivery_campaign_discount_kobo > 0
+      ? reductions.delivery_campaign_discount_kobo
+      : 0
+  const giftVoucherKobo =
+    typeof reductions?.gift_voucher_kobo === "number" &&
+    reductions.gift_voucher_kobo > 0
+      ? reductions.gift_voucher_kobo
+      : 0
+  const otherDiscountsKobo = Math.max(
+    0,
+    (reductions?.total_reductions_kobo ?? 0) -
+      deliveryCampaignDiscountKobo -
+      giftVoucherKobo
+  )
+  const deliveryCampaignDiscountLabel = deliveryCampaignName
+    ? `Delivery Disc. (${deliveryCampaignName})`
+    : "Delivery Disc."
+
   const details: Array<[string, string | null | undefined]> = [
     ["Order No.", order.order_number],
     ["Date", order.created_at ? formatDate(order.created_at) : null],
@@ -52,10 +74,18 @@ export function OrderReceipt({ order }: { order: ApiOrderDetailData }) {
     ["Service Fee", kobo(charges?.service_fee_kobo ?? 0)],
     ["Rider Tip", (charges?.rider_tip_kobo ?? 0) > 0 ? kobo(charges?.rider_tip_kobo) : null],
     [
+      deliveryCampaignDiscountLabel,
+      deliveryCampaignDiscountKobo > 0
+        ? `-${kobo(deliveryCampaignDiscountKobo)}`
+        : "—",
+    ],
+    [
+      "Gift Voucher",
+      giftVoucherKobo > 0 ? `-${kobo(giftVoucherKobo)}` : "—",
+    ],
+    [
       "Discount",
-      (reductions?.total_reductions_kobo ?? 0) > 0
-        ? `-${kobo(reductions?.total_reductions_kobo)}`
-        : null,
+      otherDiscountsKobo > 0 ? `-${kobo(otherDiscountsKobo)}` : "—",
     ],
   ]
 
