@@ -167,10 +167,16 @@ export type ApiOrderPaymentBreakdown = {
   reductions?: {
     promo_discount_kobo?: number
     scheduled_delivery_discount_kobo?: number
+    delivery_campaign_discount_kobo?: number
+    delivery_campaign?: {
+      name?: string | null
+      id?: number | string | null
+    } | null
     welcome_bonus_kobo?: number
     cashback_kobo?: number
     reward_wallet_kobo?: number
     refund_credit_kobo?: number
+    gift_voucher_kobo?: number
     total_reductions_kobo?: number
   }
   amount_due_kobo?: number

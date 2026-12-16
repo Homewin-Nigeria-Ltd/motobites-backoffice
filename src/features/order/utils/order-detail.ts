@@ -114,7 +114,7 @@ export function formatGiftAddress(
 
 export type PaymentBreakdownLine = {
   label: string
-  kobo: number
+  kobo: number | null
   negative?: boolean
 }
 
@@ -122,13 +122,21 @@ function pushBreakdownLine(
   lines: PaymentBreakdownLine[],
   label: string,
   kobo: number | undefined,
-  options?: { always?: boolean; negative?: boolean }
+  options?: { always?: boolean; negative?: boolean; emptyAsDash?: boolean }
 ) {
   if (typeof kobo !== "number" || !Number.isFinite(kobo)) {
+    if (options?.emptyAsDash) {
+      lines.push({ label, kobo: null, negative: options.negative })
+    }
     return
   }
 
-  if (!options?.always && kobo <= 0) {
+  if (!options?.always && !options?.emptyAsDash && kobo <= 0) {
+    return
+  }
+
+  if (options?.emptyAsDash && kobo <= 0) {
+    lines.push({ label, kobo: null, negative: options.negative })
     return
   }
 
@@ -162,6 +170,18 @@ export function getPaymentBreakdownLines(breakdown: ApiOrderPaymentBreakdown) {
     breakdown.reductions?.scheduled_delivery_discount_kobo,
     { negative: true }
   )
+
+  const deliveryCampaignName =
+    breakdown.reductions?.delivery_campaign?.name?.trim() || null
+  pushBreakdownLine(
+    reductions,
+    deliveryCampaignName
+      ? `Delivery discount (${deliveryCampaignName})`
+      : "Delivery campaign discount",
+    breakdown.reductions?.delivery_campaign_discount_kobo,
+    { negative: true, emptyAsDash: true }
+  )
+
   pushBreakdownLine(
     reductions,
     "Welcome bonus",
@@ -185,6 +205,12 @@ export function getPaymentBreakdownLines(breakdown: ApiOrderPaymentBreakdown) {
     "Refund credit",
     breakdown.reductions?.refund_credit_kobo,
     { negative: true }
+  )
+  pushBreakdownLine(
+    reductions,
+    "Gift voucher",
+    breakdown.reductions?.gift_voucher_kobo,
+    { negative: true, emptyAsDash: true }
   )
 
   const amountDueKobo =

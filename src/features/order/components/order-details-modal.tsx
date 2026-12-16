@@ -285,7 +285,8 @@ export function OrderDetailsModal({
           <div className={detailField}>
             <Label className={detailLabel}>Service Fee</Label>
             <p className={cn(detailValue, "font-medium")}>
-              {typeof order.payment_breakdown?.charges?.service_fee_kobo === "number"
+              {typeof order.payment_breakdown?.charges?.service_fee_kobo ===
+              "number"
                 ? formatKoboAmount(
                     order.payment_breakdown.charges.service_fee_kobo,
                     order.payment_breakdown.currency
@@ -296,11 +297,47 @@ export function OrderDetailsModal({
           <div className={detailField}>
             <Label className={detailLabel}>Rider Tip</Label>
             <p className={cn(detailValue, "font-medium")}>
-              {typeof order.payment_breakdown?.charges?.rider_tip_kobo === "number"
+              {typeof order.payment_breakdown?.charges?.rider_tip_kobo ===
+              "number"
                 ? formatKoboAmount(
                     order.payment_breakdown.charges.rider_tip_kobo,
                     order.payment_breakdown.currency
                   )
+                : "—"}
+            </p>
+          </div>
+          <div className={detailField}>
+            <Label className={detailLabel}>Delivery Campaign</Label>
+            <p className={cn(detailValue, "font-medium")}>
+              {order.payment_breakdown?.reductions?.delivery_campaign?.name?.trim() ||
+                "—"}
+            </p>
+          </div>
+          <div className={detailField}>
+            <Label className={detailLabel}>Delivery Campaign Discount</Label>
+            <p className={cn(detailValue, "font-medium")}>
+              {typeof order.payment_breakdown?.reductions
+                ?.delivery_campaign_discount_kobo === "number" &&
+              order.payment_breakdown.reductions
+                .delivery_campaign_discount_kobo > 0
+                ? `−${formatKoboAmount(
+                    order.payment_breakdown.reductions
+                      .delivery_campaign_discount_kobo,
+                    order.payment_breakdown.currency
+                  )}`
+                : "—"}
+            </p>
+          </div>
+          <div className={detailField}>
+            <Label className={detailLabel}>Gift Voucher</Label>
+            <p className={cn(detailValue, "font-medium")}>
+              {typeof order.payment_breakdown?.reductions?.gift_voucher_kobo ===
+                "number" &&
+              order.payment_breakdown.reductions.gift_voucher_kobo > 0
+                ? `−${formatKoboAmount(
+                    order.payment_breakdown.reductions.gift_voucher_kobo,
+                    order.payment_breakdown.currency
+                  )}`
                 : "—"}
             </p>
           </div>
@@ -639,7 +676,7 @@ function BreakdownRow({
   strong,
 }: {
   label: string
-  kobo: number
+  kobo: number | null
   currency: string
   negative?: boolean
   strong?: boolean
@@ -655,8 +692,9 @@ function BreakdownRow({
           strong ? "font-medium text-foreground" : "text-foreground"
         )}
       >
-        {negative ? "−" : ""}
-        {formatKoboAmount(kobo, currency)}
+        {kobo == null
+          ? "—"
+          : `${negative ? "−" : ""}${formatKoboAmount(kobo, currency)}`}
       </span>
     </div>
   )
