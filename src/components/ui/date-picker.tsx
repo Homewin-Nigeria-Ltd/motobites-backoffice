@@ -12,6 +12,11 @@ import {
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
+// Override react-day-picker dropdown default that caps endMonth at Dec of
+// the current year (which blocks next-year dates like January).
+const CALENDAR_START_MONTH = new Date(2000, 0)
+const CALENDAR_END_MONTH = new Date(2100, 11)
+
 function parseIsoDate(value?: string) {
   if (!value) return undefined
 
@@ -61,9 +66,18 @@ export function DatePicker({
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
   const selectedDate = parseIsoDate(value)
+  const [month, setMonth] = React.useState<Date>(() => selectedDate ?? new Date())
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(nextOpen) => {
+        setOpen(nextOpen)
+        if (nextOpen) {
+          setMonth(parseIsoDate(value) ?? new Date())
+        }
+      }}
+    >
       <PopoverTrigger asChild>
         <Button
           type="button"
@@ -86,15 +100,19 @@ export function DatePicker({
         <Calendar
           mode="single"
           captionLayout="dropdown"
-          defaultMonth={selectedDate}
+          startMonth={CALENDAR_START_MONTH}
+          endMonth={CALENDAR_END_MONTH}
+          month={month}
+          onMonthChange={setMonth}
           selected={selectedDate}
           onSelect={(date) => {
             if (date) {
+              setMonth(date)
               onChange(toIsoDate(date))
               setOpen(false)
             }
           }}
-          disabled={isDateDisabled ?? ((date) => date > new Date())}
+          disabled={isDateDisabled}
         />
       </PopoverContent>
     </Popover>

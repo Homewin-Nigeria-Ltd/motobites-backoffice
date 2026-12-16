@@ -207,6 +207,7 @@ export function EditRiderForm({
                   placeholder="Select date of birth"
                   disabled={isPending}
                   aria-invalid={fieldState.invalid}
+                  isDateDisabled={(date) => date > new Date()}
                 />
                 <FieldError errors={[fieldState.error]} />
               </Field>
